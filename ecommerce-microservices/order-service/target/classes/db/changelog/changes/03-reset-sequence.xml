@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="03-reset-sequence" author="antigravity">
+        <!-- Restart sequence for H2 since explicit IDs were used in data load -->
+        <sql>ALTER TABLE orders ALTER COLUMN order_id RESTART WITH 1000</sql>
+    </changeSet>
+
+</databaseChangeLog>
